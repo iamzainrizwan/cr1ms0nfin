@@ -1,4 +1,8 @@
-# cr1ms0nfin
+<p align="center">
+  <img src="assets/logo.svg" width="112" alt="cr1ms0nfin logo">
+</p>
+
+<h1 align="center">cr1ms0nfin</h1>
 
 An OLED black and red theme for [Jellyfin](https://jellyfin.org) 12: true
 black backgrounds, one red accent, square corners, monospace details, and
