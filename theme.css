@@ -20,6 +20,9 @@
  * 1. tokens
  * -------------------------------------------------------------------------- */
 :root {
+    /* native bits (number spinners, date pickers) follow the dark theme */
+    color-scheme: dark;
+
     --oled-bg: #000000;
     --oled-bg-alt: #0a0a0a;
     --oled-surface: #111111;
@@ -237,6 +240,9 @@ img[src*="banner-light"] {
 }
 
 /* runtime, codec and rating text in mono */
+.mediaInfoOfficialRating {
+    border-radius: var(--oled-radius);
+}
 .mediaInfoItem,
 .mediaInfoOfficialRating,
 .itemMiscInfo {
@@ -460,6 +466,66 @@ progress::-moz-progress-bar {
 .cardOverlayContainer {
     background: rgb(0 0 0 / 0.45);
     transition: opacity var(--oled-fast) var(--oled-ease);
+}
+
+/* card play button: the same small square as the one on episode thumbnails,
+   dark until the pointer is on it, then solid red. Stock grows it by 1.4 and
+   tints it, which became a big see-through red box over the art */
+.cardOverlayContainer > .cardOverlayFab-primary {
+    font-size: 1rem !important;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin: -1.4rem 0 0 -1.4rem;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0 0 0 / 0.7);
+    color: var(--oled-fg-bright);
+    transition: opacity var(--oled-fast) var(--oled-ease), background-color var(--oled-fast) var(--oled-ease);
+}
+.cardOverlayContainer > .cardOverlayFab-primary:hover,
+.cardOverlayContainer > .cardOverlayFab-primary:focus-visible {
+    background: var(--oled-accent) !important;
+    color: var(--oled-fg-bright) !important;
+    transform: none;
+}
+.cardOverlayFab-primary .cardOverlayButtonIcon,
+.cardOverlayFab-primary .MuiSvgIcon-root {
+    font-size: 1.8rem !important;
+    width: 1em !important;
+    height: 1em !important;
+}
+/* the watched / favourite / more buttons only change colour, no tinted box */
+.cardOverlayButton-br .cardOverlayButton:hover,
+.cardOverlayButton-br .cardOverlayButton:focus-visible {
+    background: transparent !important;
+    color: var(--oled-accent-text) !important;
+}
+
+/* a linked second line ("S1:E2 - ...") sat lower than a plain one ("1992") */
+.cardText > .textActionButton {
+    vertical-align: bottom !important;
+}
+/* the chevron after a section title sat above the text's middle */
+.sectionTitleTextButton > .chevron_right {
+    position: relative;
+    top: 0.1em;
+}
+/* three-line titles (episodes) ran over the ribbon's lines. Drop the gaps
+   between them; a taller ribbon would hit the poster and jump right */
+.layout-desktop .detailRibbon .parentName ~ .itemName {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.layout-desktop .detailRibbon .itemMiscInfo-primary {
+    margin-bottom: 0;
+}
+/* episode rows start on the title's left edge */
+.layout-desktop .itemDetailPage .listItem-largeImage {
+    padding-left: 0;
+}
+/* dashboard storage bars: MUI mixes a green track from the success colour */
+.MuiLinearProgress-root {
+    background-color: var(--oled-border-strong) !important;
 }
 
 /* header links: a red bar slides in under the hovered one */
